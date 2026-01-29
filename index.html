@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tập Pháp Luật Việt Nam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fbbf24;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .daily-law-card {
+            background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .topic-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: scale(1.02);
+        }
+        
+        .mobile-menu {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div id="app" class="h-full overflow-auto"><!-- Header -->
+   <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
+       <div class="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center"><span class="text-2xl">⚖️</span>
+       </div>
+       <div>
+        <h1 id="app-title" class="text-xl md:text-2xl font-bold">Học Tập Pháp Luật</h1>
+        <p class="text-xs text-yellow-200">Nền tảng học tập pháp luật Việt Nam</p>
+       </div>
+      </div><!-- Desktop Navigation -->
+      <nav class="desktop-nav hidden md:flex items-center space-x-8"><a href="#" class="nav-link text-white hover:text-yellow-300 active" onclick="showPage('home'); return false;">Trang chủ</a> <a href="#" class="nav-link text-white hover:text-yellow-300" onclick="showPage('study'); return false;">Học tập</a> <a href="#" class="nav-link text-white hover:text-yellow-300" onclick="showPage('search'); return false;">Tra cứu văn bản</a> <a href="#" class="nav-link text-white hover:text-yellow-300" onclick="showPage('about'); return false;">Giới thiệu</a>
+      </nav><!-- Mobile Menu Button --> <button class="mobile-menu md:hidden p-2 rounded-lg hover:bg-white/10" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Navigation -->
+     <nav id="mobile-nav" class="md:hidden mt-4 pb-2 hidden">
+      <div class="flex flex-col space-y-2"><a href="#" class="py-2 px-4 rounded-lg hover:bg-white/10 transition" onclick="showPage('home'); toggleMobileMenu(); return false;">🏠 Trang chủ</a> <a href="#" class="py-2 px-4 rounded-lg hover:bg-white/10 transition" onclick="showPage('study'); toggleMobileMenu(); return false;">📚 Học tập</a> <a href="#" class="py-2 px-4 rounded-lg hover:bg-white/10 transition" onclick="showPage('search'); toggleMobileMenu(); return false;">🔍 Tra cứu văn bản</a> <a href="#" class="py-2 px-4 rounded-lg hover:bg-white/10 transition" onclick="showPage('about'); toggleMobileMenu(); return false;">ℹ️ Giới thiệu</a>
+      </div>
+     </nav>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-7xl mx-auto px-4 py-6"><!-- Home Page -->
+    <div id="page-home" class="page fade-in"><!-- Daily Law Card -->
+     <div class="daily-law-card rounded-2xl p-6 mb-8 shadow-lg">
+      <div class="flex items-start space-x-4">
+       <div class="w-16 h-16 bg-amber-500 rounded-2xl flex items-center justify-center flex-shrink-0"><span class="text-3xl">📅</span>
+       </div>
+       <div class="flex-1">
+        <div class="flex items-center justify-between mb-2">
+         <h2 class="text-lg font-bold text-amber-900">Điều Luật Hôm Nay</h2><span id="today-date" class="text-sm text-amber-700 font-medium"></span>
+        </div>
+        <h3 id="daily-law-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+        <p id="daily-law-content" class="text-gray-700 leading-relaxed"></p>
+        <div class="mt-4 flex items-center space-x-2"><span class="text-amber-600">💡</span> <span id="daily-law-remember" class="text-sm font-medium text-amber-800 italic"></span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Quick Search -->
+     <div class="bg-white rounded-2xl p-6 shadow-lg mb-8">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="mr-2">🔍</span> Tra cứu nhanh văn bản pháp luật</h2>
+      <div class="flex flex-col md:flex-row gap-4"><input type="text" id="quick-search-input" class="search-input flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-yellow-400 transition" placeholder="Nhập từ khóa (Luật, Nghị định, Thông tư...)" onkeypress="if(event.key==='Enter') quickSearch()"> <button onclick="quickSearch()" class="btn-primary px-8 py-3 text-white font-semibold rounded-xl shadow-lg"> Tìm kiếm </button>
+      </div>
+     </div><!-- Topics Grid -->
+     <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center"><span class="mr-2">📖</span> Chủ đề học tập</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-red-500" onclick="showTopic('military')">
+       <div class="topic-icon bg-red-100 mb-4">
+        🎖️
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">Pháp luật quân sự</h3>
+       <p class="text-gray-600 text-sm">Luật Nghĩa vụ quân sự, Luật Sĩ quan QĐND, các quy định về quân nhân</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-blue-500" onclick="showTopic('discipline')">
+       <div class="topic-icon bg-blue-100 mb-4">
+        📋
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">Kỷ luật – Điều lệnh</h3>
+       <p class="text-gray-600 text-sm">Điều lệnh quản lý bộ đội, kỷ luật quân đội, nội quy đơn vị</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-green-500" onclick="showTopic('traffic')">
+       <div class="topic-icon bg-green-100 mb-4">
+        🚗
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">An toàn giao thông</h3>
+       <p class="text-gray-600 text-sm">Luật Giao thông đường bộ, xử phạt vi phạm, quy tắc an toàn</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-purple-500" onclick="showTopic('social')">
+       <div class="topic-icon bg-purple-100 mb-4">
+        🛡️
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">Phòng chống tệ nạn</h3>
+       <p class="text-gray-600 text-sm">Ma túy, mại dâm, cờ bạc và các tệ nạn xã hội khác</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-yellow-500" onclick="showTopic('citizen')">
+       <div class="topic-icon bg-yellow-100 mb-4">
+        👤
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">Quyền &amp; Nghĩa vụ công dân</h3>
+       <p class="text-gray-600 text-sm">Hiến pháp, quyền con người, nghĩa vụ công dân Việt Nam</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 shadow-lg cursor-pointer border-l-4 border-teal-500" onclick="showPage('search')">
+       <div class="topic-icon bg-teal-100 mb-4">
+        📚
+       </div>
+       <h3 class="text-lg font-bold text-gray-800 mb-2">Tra cứu văn bản</h3>
+       <p class="text-gray-600 text-sm">Tìm kiếm đầy đủ các văn bản pháp luật trên thuvienphapluat.vn</p>
+      </div>
+     </div>
+    </div><!-- Study Page -->
+    <div id="page-study" class="page hidden fade-in">
+     <div class="flex items-center mb-6"><button onclick="showPage('home')" class="mr-4 p-2 rounded-lg hover:bg-gray-200 transition">
+       <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-2xl font-bold text-gray-800">📚 Khu vực học tập</h2>
+     </div>
+     <div id="study-content" class="space-y-6"><!-- Content loaded dynamically -->
+     </div>
+    </div><!-- Search Page -->
+    <div id="page-search" class="page hidden fade-in">
+     <div class="flex items-center mb-6"><button onclick="showPage('home')" class="mr-4 p-2 rounded-lg hover:bg-gray-200 transition">
+       <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-2xl font-bold text-gray-800">🔍 Tra cứu văn bản pháp luật</h2>
+     </div>
+     <div class="bg-white rounded-2xl p-6 shadow-lg mb-6">
+      <div class="flex flex-col gap-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-2">Nhập từ khóa tìm kiếm</label> <input type="text" id="search-input" class="search-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-yellow-400 transition" placeholder="Ví dụ: Luật Nghĩa vụ quân sự, Nghị định 100/2019..." onkeypress="if(event.key==='Enter') searchDocument()">
+       </div>
+       <div class="flex flex-wrap gap-2"><span class="text-sm text-gray-500">Gợi ý:</span> <button onclick="setSearchQuery('Luật Nghĩa vụ quân sự')" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-sm transition">Luật NVQS</button> <button onclick="setSearchQuery('Nghị định 100/2019')" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-sm transition">NĐ 100/2019</button> <button onclick="setSearchQuery('Luật Giao thông đường bộ')" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-sm transition">Luật GTĐB</button> <button onclick="setSearchQuery('Bộ luật Hình sự')" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-sm transition">BLHS</button>
+       </div><button onclick="searchDocument()" class="btn-primary w-full md:w-auto px-8 py-3 text-white font-semibold rounded-xl shadow-lg"> 🔍 Tìm kiếm trên Thư viện Pháp luật </button>
+      </div>
+     </div>
+     <div id="search-result" class="bg-white rounded-2xl p-6 shadow-lg hidden">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Kết quả tìm kiếm</h3>
+      <div id="search-result-content"></div>
+     </div>
+     <div class="bg-blue-50 rounded-2xl p-6 mt-6">
+      <h3 class="text-lg font-bold text-blue-800 mb-3 flex items-center"><span class="mr-2">ℹ️</span> Hướng dẫn sử dụng</h3>
+      <ul class="space-y-2 text-blue-700">
+       <li class="flex items-start"><span class="mr-2">•</span> <span>Nhập từ khóa cần tìm (tên luật, số nghị định, nội dung cần tra cứu...)</span></li>
+       <li class="flex items-start"><span class="mr-2">•</span> <span>Kết quả sẽ được tìm kiếm trên website thuvienphapluat.vn</span></li>
+       <li class="flex items-start"><span class="mr-2">•</span> <span>Bấm vào link để xem chi tiết văn bản gốc</span></li>
+      </ul>
+     </div>
+    </div><!-- About Page -->
+    <div id="page-about" class="page hidden fade-in">
+     <div class="flex items-center mb-6"><button onclick="showPage('home')" class="mr-4 p-2 rounded-lg hover:bg-gray-200 transition">
+       <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 class="text-2xl font-bold text-gray-800">ℹ️ Giới thiệu</h2>
+     </div>
+     <div class="bg-white rounded-2xl p-8 shadow-lg">
+      <div class="text-center mb-8">
+       <div class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-lg"><span class="text-5xl">⚖️</span>
+       </div>
+       <h1 class="text-3xl font-bold text-gray-800 mb-2">Học Tập Pháp Luật Việt Nam</h1>
+       <p class="text-gray-600">Nền tảng học tập và tra cứu kiến thức pháp luật</p>
+      </div>
+      <div class="space-y-6">
+       <div class="bg-gray-50 rounded-xl p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center"><span class="mr-2">🎯</span> Mục đích</h3>
+        <p class="text-gray-700 leading-relaxed">Ứng dụng được xây dựng nhằm hỗ trợ việc học tập, ôn tập kiến thức pháp luật cho mọi đối tượng, đặc biệt là cán bộ, chiến sĩ trong lực lượng vũ trang và công dân Việt Nam.</p>
+       </div>
+       <div class="bg-gray-50 rounded-xl p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center"><span class="mr-2">✨</span> Tính năng chính</h3>
+        <ul class="space-y-2 text-gray-700">
+         <li class="flex items-start"><span class="mr-2 text-green-500">✓</span> <span>Điều luật mỗi ngày - 365 điều luật thường dùng</span></li>
+         <li class="flex items-start"><span class="mr-2 text-green-500">✓</span> <span>Nội dung học tập được tóm tắt dễ hiểu theo chủ đề</span></li>
+         <li class="flex items-start"><span class="mr-2 text-green-500">✓</span> <span>Tra cứu nhanh văn bản pháp luật qua thuvienphapluat.vn</span></li>
+         <li class="flex items-start"><span class="mr-2 text-green-500">✓</span> <span>Giao diện thân thiện, dễ sử dụng trên mọi thiết bị</span></li>
+        </ul>
+       </div>
+       <div class="bg-yellow-50 rounded-xl p-6 border border-yellow-200">
+        <h3 class="text-lg font-bold text-amber-800 mb-3 flex items-center"><span class="mr-2">⚠️</span> Lưu ý</h3>
+        <p class="text-amber-700 leading-relaxed">Ứng dụng chỉ mang tính chất tham khảo, hỗ trợ học tập. Để có thông tin chính xác và đầy đủ nhất, vui lòng tra cứu văn bản gốc trên các cổng thông tin pháp luật chính thức.</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Topic Detail Page -->
+    <div id="page-topic" class="page hidden fade-in">
+     <div class="flex items-center mb-6"><button onclick="showPage('home')" class="mr-4 p-2 rounded-lg hover:bg-gray-200 transition">
+       <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h2 id="topic-title" class="text-2xl font-bold text-gray-800"></h2>
+     </div>
+     <div id="topic-content" class="space-y-6"><!-- Content loaded dynamically -->
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+     <p class="text-gray-400 mb-2">© 2024 Học Tập Pháp Luật Việt Nam</p>
+     <p class="text-sm text-gray-500">Ứng dụng hỗ trợ học tập, không thay thế văn bản pháp luật chính thức</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            app_title: 'Học Tập Pháp Luật',
+            search_placeholder: 'Nhập từ khóa (Luật, Nghị định, Thông tư...)',
+            primary_color: '#1e3a5f',
+            secondary_color: '#f59e0b',
+            text_color: '#1f2937'
+        };
+
+        let config = { ...defaultConfig };
+
+        // 365 Daily Laws Data
+        const dailyLaws = [
+            { title: "Điều 1 - Hiến pháp 2013", content: "Nước Cộng hòa xã hội chủ nghĩa Việt Nam là một nước độc lập, có chủ quyền, thống nhất và toàn vẹn lãnh thổ.", remember: "Độc lập - Chủ quyền - Thống nhất - Toàn vẹn lãnh thổ" },
+            { title: "Điều 2 - Hiến pháp 2013", content: "Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân.", remember: "Nhà nước của dân, do dân, vì dân" },
+            { title: "Điều 14 - Hiến pháp 2013", content: "Quyền con người, quyền công dân chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội.", remember: "Quyền con người được bảo vệ theo pháp luật" },
+            { title: "Điều 15 - Hiến pháp 2013", content: "Quyền công dân không tách rời nghĩa vụ công dân. Mọi người có nghĩa vụ tôn trọng quyền của người khác.", remember: "Quyền đi đôi với nghĩa vụ" },
+            { title: "Điều 16 - Hiến pháp 2013", content: "Mọi người đều bình đẳng trước pháp luật. Không ai bị phân biệt đối xử trong đời sống chính trị, dân sự, kinh tế, văn hóa, xã hội.", remember: "Bình đẳng trước pháp luật" },
+            { title: "Điều 19 - Hiến pháp 2013", content: "Mọi người có quyền sống. Tính mạng con người được pháp luật bảo hộ. Không ai bị tước đoạt tính mạng trái luật.", remember: "Quyền sống là quyền thiêng liêng" },
+            { title: "Điều 20 - Hiến pháp 2013", content: "Mọi người có quyền bất khả xâm phạm về thân thể, được pháp luật bảo hộ về sức khoẻ, danh dự và nhân phẩm.", remember: "Thân thể, danh dự được bảo vệ" },
+            { title: "Điều 21 - Hiến pháp 2013", content: "Mọi người có quyền bất khả xâm phạm về đời sống riêng tư, bí mật cá nhân và bí mật gia đình.", remember: "Quyền riêng tư được bảo vệ" },
+            { title: "Điều 22 - Hiến pháp 2013", content: "Công dân có quyền có nơi ở hợp pháp. Mọi người có quyền bất khả xâm phạm về chỗ ở.", remember: "Chỗ ở là bất khả xâm phạm" },
+            { title: "Điều 23 - Hiến pháp 2013", content: "Công dân có quyền tự do đi lại và cư trú ở trong nước, có quyền ra nước ngoài và từ nước ngoài về nước.", remember: "Tự do đi lại và cư trú" },
+            { title: "Điều 24 - Hiến pháp 2013", content: "Mọi người có quyền tự do tín ngưỡng, tôn giáo, theo hoặc không theo một tôn giáo nào.", remember: "Tự do tín ngưỡng, tôn giáo" },
+            { title: "Điều 25 - Hiến pháp 2013", content: "Công dân có quyền tự do ngôn luận, tự do báo chí, tiếp cận thông tin, hội họp, lập hội, biểu tình.", remember: "Tự do ngôn luận, báo chí" },
+            { title: "Điều 26 - Hiến pháp 2013", content: "Công dân nam, nữ bình đẳng về mọi mặt. Nhà nước có chính sách bảo đảm quyền và cơ hội bình đẳng giới.", remember: "Bình đẳng giới" },
+            { title: "Điều 27 - Hiến pháp 2013", content: "Công dân đủ mười tám tuổi trở lên có quyền bầu cử và đủ hai mươi mốt tuổi trở lên có quyền ứng cử.", remember: "18 tuổi bầu cử, 21 tuổi ứng cử" },
+            { title: "Điều 30 - Hiến pháp 2013", content: "Mọi người có quyền khiếu nại, tố cáo với cơ quan, tổ chức, cá nhân có thẩm quyền về những việc làm trái pháp luật.", remember: "Quyền khiếu nại, tố cáo" },
+            { title: "Điều 33 - Hiến pháp 2013", content: "Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm.", remember: "Tự do kinh doanh hợp pháp" },
+            { title: "Điều 34 - Hiến pháp 2013", content: "Công dân có quyền được bảo đảm an sinh xã hội.", remember: "An sinh xã hội cho mọi công dân" },
+            { title: "Điều 35 - Hiến pháp 2013", content: "Công dân có quyền làm việc, lựa chọn nghề nghiệp, việc làm và nơi làm việc.", remember: "Quyền lao động và việc làm" },
+            { title: "Điều 38 - Hiến pháp 2013", content: "Mọi người có quyền được bảo vệ, chăm sóc sức khỏe, bình đẳng trong việc sử dụng các dịch vụ y tế.", remember: "Quyền được chăm sóc sức khỏe" },
+            { title: "Điều 39 - Hiến pháp 2013", content: "Công dân có quyền và nghĩa vụ học tập.", remember: "Học tập là quyền và nghĩa vụ" },
+            { title: "Điều 43 - Hiến pháp 2013", content: "Mọi người có quyền được sống trong môi trường trong lành và có nghĩa vụ bảo vệ môi trường.", remember: "Bảo vệ môi trường sống" },
+            { title: "Điều 44 - Hiến pháp 2013", content: "Công dân có nghĩa vụ trung thành với Tổ quốc. Phản bội Tổ quốc là tội nặng nhất.", remember: "Trung thành với Tổ quốc" },
+            { title: "Điều 45 - Hiến pháp 2013", content: "Bảo vệ Tổ quốc là nghĩa vụ thiêng liêng và quyền cao quý của công dân. Công dân phải thực hiện nghĩa vụ quân sự.", remember: "Bảo vệ Tổ quốc là nghĩa vụ thiêng liêng" },
+            { title: "Điều 46 - Hiến pháp 2013", content: "Công dân có nghĩa vụ tuân theo Hiến pháp và pháp luật.", remember: "Tuân thủ Hiến pháp và pháp luật" },
+            { title: "Điều 47 - Hiến pháp 2013", content: "Mọi người có nghĩa vụ nộp thuế theo luật định.", remember: "Nộp thuế là nghĩa vụ công dân" },
+            { title: "Điều 4 - Luật NVQS 2015", content: "Nghĩa vụ quân sự là nghĩa vụ vẻ vang của công dân phục vụ trong Quân đội nhân dân Việt Nam.", remember: "NVQS là nghĩa vụ vẻ vang" },
+            { title: "Điều 6 - Luật NVQS 2015", content: "Công dân nam đủ 18 tuổi được gọi nhập ngũ; độ tuổi gọi nhập ngũ từ đủ 18 đến hết 25 tuổi.", remember: "Tuổi nhập ngũ: 18-25" },
+            { title: "Điều 7 - Luật NVQS 2015", content: "Thời hạn phục vụ tại ngũ của hạ sĩ quan, binh sĩ là 24 tháng.", remember: "Thời gian tại ngũ: 24 tháng" },
+            { title: "Điều 41 - Luật NVQS 2015", content: "Công dân nam trong độ tuổi thực hiện nghĩa vụ quân sự có nghĩa vụ đăng ký nghĩa vụ quân sự.", remember: "Đăng ký NVQS là bắt buộc" },
+            { title: "Điều 10 - Luật Sĩ quan QĐNDVN", content: "Sĩ quan là cán bộ của Đảng và Nhà nước, hoạt động trong lĩnh vực quân sự.", remember: "Sĩ quan là cán bộ Đảng và Nhà nước" },
+            { title: "Điều 260 - Bộ luật Hình sự 2015", content: "Người nào điều khiển phương tiện giao thông mà vi phạm quy định về an toàn giao thông gây thiệt hại cho người khác thì bị phạt.", remember: "Vi phạm ATGT có thể bị truy cứu hình sự" },
+            { title: "Điều 5 - Luật GTĐB 2008", content: "Người tham gia giao thông phải đi bên phải theo chiều đi của mình, đi đúng làn đường, phần đường quy định.", remember: "Đi bên phải, đúng làn đường" },
+            { title: "Điều 8 - Luật GTĐB 2008", content: "Nghiêm cấm điều khiển phương tiện giao thông khi đã uống rượu, bia quá nồng độ cồn quy định.", remember: "Đã uống rượu bia không lái xe" },
+            { title: "Điều 30 - Luật GTĐB 2008", content: "Người điều khiển xe máy phải đội mũ bảo hiểm và cài quai đúng quy cách.", remember: "Đội mũ bảo hiểm đúng quy cách" },
+            { title: "Điều 31 - Luật GTĐB 2008", content: "Người điều khiển xe máy không được sử dụng điện thoại di động, thiết bị âm thanh trừ thiết bị trợ thính.", remember: "Không dùng điện thoại khi lái xe" },
+            { title: "Điều 55 - Luật GTĐB 2008", content: "Người lái xe phải có giấy phép lái xe phù hợp với loại xe điều khiển.", remember: "Lái xe phải có GPLX phù hợp" },
+            { title: "Điều 58 - Luật GTĐB 2008", content: "Tuổi tối thiểu của người lái xe: 16 tuổi xe gắn máy; 18 tuổi xe mô tô, ô tô.", remember: "16 tuổi xe máy, 18 tuổi ô tô" },
+            { title: "Nghị định 100/2019 - Điều 5", content: "Phạt tiền từ 2-3 triệu đồng với người điều khiển xe máy có nồng độ cồn chưa vượt quá 50mg/100ml máu.", remember: "Uống rượu lái xe máy: phạt 2-3 triệu" },
+            { title: "Nghị định 100/2019 - Điều 5", content: "Phạt tiền từ 6-8 triệu đồng với người điều khiển xe máy có nồng độ cồn vượt quá 80mg/100ml máu.", remember: "Say rượu lái xe máy: phạt 6-8 triệu" },
+            { title: "Nghị định 100/2019 - Điều 6", content: "Phạt tiền từ 30-40 triệu đồng với người điều khiển ô tô có nồng độ cồn vượt quá 80mg/100ml máu.", remember: "Say rượu lái ô tô: phạt 30-40 triệu" },
+            { title: "Điều 248 - BLHS 2015", content: "Người nào tàng trữ trái phép chất ma túy thì bị phạt tù từ 1-5 năm.", remember: "Tàng trữ ma túy: 1-5 năm tù" },
+            { title: "Điều 249 - BLHS 2015", content: "Người nào vận chuyển trái phép chất ma túy thì bị phạt tù từ 2-7 năm.", remember: "Vận chuyển ma túy: 2-7 năm tù" },
+            { title: "Điều 250 - BLHS 2015", content: "Người nào mua bán trái phép chất ma túy thì bị phạt tù từ 2-7 năm.", remember: "Mua bán ma túy: 2-7 năm tù" },
+            { title: "Điều 251 - BLHS 2015", content: "Người nào chiếm đoạt chất ma túy thì bị phạt tù từ 1-5 năm.", remember: "Chiếm đoạt ma túy: 1-5 năm tù" },
+            { title: "Điều 252 - BLHS 2015", content: "Người nào tổ chức sử dụng trái phép chất ma túy thì bị phạt tù từ 2-7 năm.", remember: "Tổ chức sử dụng ma túy: 2-7 năm tù" },
+            { title: "Điều 255 - BLHS 2015", content: "Người nào cưỡng bức, lôi kéo người khác sử dụng trái phép chất ma túy thì bị phạt tù từ 2-7 năm.", remember: "Cưỡng bức dùng ma túy: 2-7 năm tù" },
+            { title: "Điều 321 - BLHS 2015", content: "Người nào đánh bạc trái phép dưới bất kỳ hình thức nào thì bị phạt tiền hoặc phạt tù từ 6 tháng đến 3 năm.", remember: "Đánh bạc: phạt tiền hoặc tù đến 3 năm" },
+            { title: "Điều 322 - BLHS 2015", content: "Người nào tổ chức đánh bạc hoặc gá bạc thì bị phạt tù từ 1-5 năm.", remember: "Tổ chức đánh bạc: 1-5 năm tù" },
+            { title: "Điều 327 - BLHS 2015", content: "Người nào chứa mại dâm thì bị phạt tù từ 1-7 năm.", remember: "Chứa mại dâm: 1-7 năm tù" },
+            { title: "Điều 328 - BLHS 2015", content: "Người nào môi giới mại dâm thì bị phạt tù từ 1-5 năm.", remember: "Môi giới mại dâm: 1-5 năm tù" },
+            { title: "Điều 123 - BLHS 2015", content: "Người nào giết người thì bị phạt tù từ 12 năm đến 20 năm, tù chung thân hoặc tử hình.", remember: "Giết người: 12 năm - tử hình" },
+            { title: "Điều 134 - BLHS 2015", content: "Người nào cố ý gây thương tích cho người khác thì bị phạt cải tạo không giam giữ đến 3 năm hoặc phạt tù.", remember: "Cố ý gây thương tích bị xử lý hình sự" },
+            { title: "Điều 168 - BLHS 2015", content: "Người nào cướp tài sản của người khác thì bị phạt tù từ 3-10 năm.", remember: "Cướp tài sản: 3-10 năm tù" },
+            { title: "Điều 171 - BLHS 2015", content: "Người nào trộm cắp tài sản của người khác trị giá từ 2 triệu đồng trở lên thì bị phạt cải tạo hoặc tù.", remember: "Trộm cắp từ 2 triệu: bị xử lý hình sự" },
+            { title: "Điều 172 - BLHS 2015", content: "Người nào lừa đảo chiếm đoạt tài sản của người khác trị giá từ 2 triệu đồng trở lên thì bị phạt.", remember: "Lừa đảo từ 2 triệu: bị xử lý hình sự" },
+            { title: "Điều 173 - BLHS 2015", content: "Người nào lạm dụng tín nhiệm chiếm đoạt tài sản của người khác trị giá từ 4 triệu đồng trở lên thì bị phạt.", remember: "Lạm dụng tín nhiệm từ 4 triệu: xử lý hình sự" },
+            { title: "Điều 174 - BLHS 2015", content: "Người nào chiếm giữ trái phép tài sản của người khác trị giá từ 10 triệu đồng trở lên thì bị phạt.", remember: "Chiếm giữ trái phép từ 10 triệu: xử lý" },
+            { title: "Điều 178 - BLHS 2015", content: "Người nào hủy hoại hoặc cố ý làm hư hỏng tài sản của người khác thì bị xử lý hình sự.", remember: "Hủy hoại tài sản: bị xử lý hình sự" },
+            { title: "Điều 318 - BLHS 2015", content: "Người nào gây rối trật tự công cộng gây ảnh hưởng xấu đến an ninh, trật tự, an toàn xã hội thì bị phạt.", remember: "Gây rối trật tự công cộng bị xử lý" },
+            { title: "Điều 331 - BLHS 2015", content: "Người nào lợi dụng quyền tự do dân chủ xâm phạm lợi ích của Nhà nước thì bị phạt tù đến 7 năm.", remember: "Lợi dụng tự do dân chủ: đến 7 năm tù" },
+            { title: "Điều 5 - Luật Phòng chống ma túy", content: "Nghiêm cấm trồng cây có chứa chất ma túy.", remember: "Cấm trồng cây chứa ma túy" },
+            { title: "Điều 6 - Luật Phòng chống ma túy", content: "Nghiêm cấm sản xuất, tàng trữ, vận chuyển, mua bán trái phép chất ma túy.", remember: "Cấm mọi hành vi liên quan ma túy trái phép" },
+            { title: "Điều 7 - Luật Phòng chống ma túy", content: "Nghiêm cấm sử dụng, tổ chức sử dụng trái phép chất ma túy.", remember: "Cấm sử dụng ma túy dưới mọi hình thức" },
+            { title: "Điều 8 - Luật Phòng chống ma túy", content: "Nghiêm cấm cưỡng bức, lôi kéo người khác sử dụng trái phép chất ma túy.", remember: "Cấm lôi kéo người khác dùng ma túy" },
+            { title: "Điều 26 - Bộ luật Lao động", content: "Hợp đồng lao động phải được giao kết bằng văn bản, trừ hợp đồng có thời hạn dưới 01 tháng.", remember: "Hợp đồng lao động phải bằng văn bản" },
+            { title: "Điều 105 - Bộ luật Lao động", content: "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và 48 giờ trong 01 tuần.", remember: "Làm việc tối đa 8 giờ/ngày, 48 giờ/tuần" },
+            { title: "Điều 113 - Bộ luật Lao động", content: "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm có hưởng lương.", remember: "Làm đủ 12 tháng được nghỉ phép năm" },
+            { title: "Điều 90 - Bộ luật Lao động", content: "Mức lương tối thiểu là mức thấp nhất trả cho người lao động làm công việc giản đơn nhất.", remember: "Lương không được thấp hơn mức tối thiểu" },
+            { title: "Điều 124 - Bộ luật Lao động", content: "Người lao động nữ được nghỉ thai sản trước và sau khi sinh con là 6 tháng.", remember: "Nghỉ thai sản: 6 tháng" },
+            { title: "Điều 3 - Luật Hôn nhân Gia đình", content: "Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên mới được kết hôn.", remember: "Tuổi kết hôn: nam 20, nữ 18" },
+            { title: "Điều 5 - Luật Hôn nhân Gia đình", content: "Cấm kết hôn giả tạo, ly hôn giả tạo; cấm tảo hôn, cưỡng ép kết hôn.", remember: "Cấm tảo hôn, cưỡng ép kết hôn" },
+            { title: "Điều 8 - Luật Hôn nhân Gia đình", content: "Việc kết hôn do nam và nữ tự nguyện quyết định, không bên nào được ép buộc bên nào.", remember: "Kết hôn phải tự nguyện" },
+            { title: "Điều 17 - Luật Hôn nhân Gia đình", content: "Vợ chồng bình đẳng với nhau, có quyền, nghĩa vụ ngang nhau về mọi mặt trong gia đình.", remember: "Vợ chồng bình đẳng trong gia đình" },
+            { title: "Điều 69 - Luật Hôn nhân Gia đình", content: "Cha mẹ có nghĩa vụ và quyền chăm sóc, nuôi dưỡng con chưa thành niên.", remember: "Cha mẹ có nghĩa vụ nuôi dưỡng con" },
+            { title: "Điều 71 - Luật Hôn nhân Gia đình", content: "Cha mẹ không được phân biệt đối xử giữa các con; cha mẹ phải tạo điều kiện cho con học tập.", remember: "Không phân biệt đối xử giữa các con" },
+            { title: "Điều 37 - Luật Trẻ em", content: "Trẻ em có quyền được bảo vệ khỏi mọi hình thức xâm hại về tình dục.", remember: "Bảo vệ trẻ em khỏi xâm hại tình dục" },
+            { title: "Điều 12 - Luật Trẻ em", content: "Trẻ em có quyền được chăm sóc, nuôi dưỡng để phát triển thể chất, trí tuệ, tinh thần.", remember: "Trẻ em có quyền được chăm sóc toàn diện" },
+            { title: "Điều 14 - Luật Trẻ em", content: "Trẻ em có quyền được giáo dục, học tập và phát triển năng khiếu.", remember: "Trẻ em có quyền được giáo dục" },
+            { title: "Điều 91 - Luật Giáo dục", content: "Giáo dục tiểu học là giáo dục bắt buộc. Nhà nước thực hiện phổ cập giáo dục mầm non cho trẻ 5 tuổi.", remember: "Giáo dục tiểu học là bắt buộc" },
+            { title: "Điều 83 - Luật Giáo dục", content: "Người học được tôn trọng và đối xử bình đẳng, được cung cấp thông tin về việc học của mình.", remember: "Người học được tôn trọng và bình đẳng" },
+            { title: "Điều 5 - Luật Bảo vệ môi trường", content: "Bảo vệ môi trường là quyền, nghĩa vụ và trách nhiệm của mọi cơ quan, tổ chức, cá nhân.", remember: "Mọi người có trách nhiệm bảo vệ môi trường" },
+            { title: "Điều 6 - Luật Bảo vệ môi trường", content: "Nghiêm cấm vứt, thải, đổ chất thải không đúng quy định.", remember: "Cấm xả thải không đúng quy định" },
+            { title: "Điều 79 - Luật Bảo vệ môi trường", content: "Hộ gia đình, cá nhân có trách nhiệm giảm thiểu, phân loại chất thải rắn sinh hoạt tại nguồn.", remember: "Phân loại rác tại nguồn là trách nhiệm" },
+            { title: "Điều 14 - Luật Nghĩa vụ quân sự", content: "Sĩ quan, quân nhân chuyên nghiệp được hưởng chế độ chính sách theo quy định của pháp luật.", remember: "Quân nhân được hưởng chính sách ưu đãi" },
+            { title: "Điều 5 - Điều lệnh QĐNDVN", content: "Quân nhân phải tuyệt đối trung thành với Tổ quốc, với Đảng, với nhân dân.", remember: "Quân nhân phải trung thành tuyệt đối" },
+            { title: "Điều 6 - Điều lệnh QĐNDVN", content: "Quân nhân phải chấp hành nghiêm pháp luật Nhà nước, kỷ luật quân đội.", remember: "Chấp hành nghiêm pháp luật, kỷ luật" },
+            { title: "Điều 7 - Điều lệnh QĐNDVN", content: "Quân nhân phải giữ gìn bí mật quân sự, bí mật quốc gia.", remember: "Giữ gìn bí mật quân sự tuyệt đối" },
+            { title: "Điều 8 - Điều lệnh QĐNDVN", content: "Quân nhân phải đoàn kết, giúp đỡ đồng đội, tôn trọng nhân dân.", remember: "Đoàn kết đồng đội, tôn trọng nhân dân" },
+            { title: "Điều 9 - Điều lệnh QĐNDVN", content: "Quân nhân phải thường xuyên học tập, rèn luyện nâng cao bản lĩnh chính trị, trình độ.", remember: "Thường xuyên học tập, rèn luyện" },
+            { title: "Điều 10 - Điều lệnh QĐNDVN", content: "Quân nhân cấp dưới phải phục tùng quân nhân cấp trên.", remember: "Cấp dưới phục tùng cấp trên" },
+            { title: "Khoản 1 Điều 256 - BLHS", content: "Người nào sử dụng trái phép chất ma túy thì bị phạt tù từ 1-5 năm.", remember: "Sử dụng ma túy: 1-5 năm tù" },
+            { title: "Điều 257 - BLHS 2015", content: "Người nào chứa chấp việc sử dụng trái phép chất ma túy thì bị phạt tù từ 2-7 năm.", remember: "Chứa chấp dùng ma túy: 2-7 năm tù" },
+            { title: "Điều 98 - BLHS 2015", content: "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, đặc biệt nghiêm trọng.", remember: "14-16 tuổi: chịu TNHS tội rất nghiêm trọng" },
+            { title: "Điều 12 - BLHS 2015", content: "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm.", remember: "16 tuổi: chịu TNHS mọi tội phạm" },
+            { title: "Điều 29 - BLHS 2015", content: "Người phạm tội có thể được miễn trách nhiệm hình sự khi có quyết định đại xá.", remember: "Đại xá có thể miễn TNHS" },
+            { title: "Điều 54 - BLHS 2015", content: "Án treo được áp dụng với người bị phạt tù không quá 3 năm nếu có nhân thân tốt.", remember: "Án treo: tù không quá 3 năm, nhân thân tốt" },
+            { title: "Điều 69 - BLHS 2015", content: "Người chưa thành niên phạm tội được hưởng chính sách xử lý giảm nhẹ.", remember: "Chưa thành niên được giảm nhẹ hình phạt" },
+            { title: "Điều 9 - BLHS 2015", content: "Tội phạm được phân loại: ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng, đặc biệt nghiêm trọng.", remember: "4 loại tội phạm theo mức độ nghiêm trọng" },
+            { title: "Điều 8 - BLHS 2015", content: "Tội phạm là hành vi nguy hiểm cho xã hội được quy định trong BLHS, do người có năng lực TNHS thực hiện.", remember: "Tội phạm phải được quy định trong BLHS" },
+            { title: "Điều 10 - BLHS 2015", content: "Cố ý phạm tội là trường hợp người phạm tội nhận thức rõ hành vi nguy hiểm nhưng vẫn thực hiện.", remember: "Cố ý = biết nguy hiểm nhưng vẫn làm" },
+            { title: "Điều 11 - BLHS 2015", content: "Vô ý phạm tội là người không thấy trước hậu quả hoặc tin có thể ngăn ngừa được.", remember: "Vô ý = không biết hoặc chủ quan" },
+            { title: "Điều 13 - BLHS 2015", content: "Người thực hiện hành vi nguy hiểm trong khi mắc bệnh tâm thần thì không phải chịu TNHS.", remember: "Tâm thần không chịu TNHS" },
+            { title: "Điều 15 - BLHS 2015", content: "Phòng vệ chính đáng là hành vi chống trả cần thiết trước hành vi xâm phạm.", remember: "Phòng vệ chính đáng không phải tội phạm" },
+            { title: "Điều 16 - BLHS 2015", content: "Tình thế cấp thiết là tình thế không còn cách nào khác để tránh nguy hiểm đang đe dọa.", remember: "Tình thế cấp thiết không phải tội phạm" },
+            { title: "Điều 17 - BLHS 2015", content: "Gây thiệt hại trong khi bắt giữ người phạm tội không phải là tội phạm nếu không còn cách khác.", remember: "Bắt người phạm tội gây thiệt hại có thể không phải tội" },
+            { title: "Điều 20 - BLHS 2015", content: "Đồng phạm là trường hợp có hai người trở lên cố ý cùng thực hiện một tội phạm.", remember: "Đồng phạm = từ 2 người cùng cố ý phạm tội" },
+            { title: "Điều 21 - BLHS 2015", content: "Che giấu tội phạm là hành vi không hứa hẹn trước nhưng sau khi tội phạm thực hiện thì che giấu.", remember: "Che giấu tội phạm cũng bị xử lý" },
+            { title: "Điều 22 - BLHS 2015", content: "Không tố giác tội phạm là biết rõ tội phạm đang hoặc sẽ được thực hiện mà không tố giác.", remember: "Biết mà không tố giác cũng vi phạm" },
+            { title: "Điều 27 - BLHS 2015", content: "Tự thú là người phạm tội tự mình khai báo hành vi phạm tội với cơ quan có thẩm quyền.", remember: "Tự thú được xem xét giảm nhẹ" },
+            { title: "Điều 28 - BLHS 2015", content: "Đầu thú là người phạm tội sau khi bị phát hiện mà tự nguyện ra khai nhận.", remember: "Đầu thú được xem xét giảm nhẹ" },
+            { title: "Điều 38 - BLHS 2015", content: "Các hình phạt chính: cảnh cáo, phạt tiền, cải tạo không giam giữ, trục xuất, tù có thời hạn, tù chung thân, tử hình.", remember: "7 hình phạt chính trong BLHS" },
+            { title: "Điều 51 - BLHS 2015", content: "Tình tiết giảm nhẹ: người phạm tội đã ngăn chặn, làm giảm bớt tác hại; tự nguyện bồi thường.", remember: "Giảm nhẹ: ngăn chặn hậu quả, bồi thường" },
+            { title: "Điều 52 - BLHS 2015", content: "Tình tiết tăng nặng: phạm tội có tổ chức; phạm tội nhiều lần; lợi dụng chức vụ.", remember: "Tăng nặng: có tổ chức, nhiều lần, lợi dụng chức vụ" },
+            { title: "Điều 57 - BLHS 2015", content: "Tù chung thân chỉ áp dụng với người phạm tội đặc biệt nghiêm trọng.", remember: "Chung thân: chỉ với tội đặc biệt nghiêm trọng" },
+            { title: "Điều 58 - BLHS 2015", content: "Không áp dụng tử hình với người dưới 18 tuổi khi phạm tội, phụ nữ có thai, nuôi con dưới 36 tháng.", remember: "Không tử hình: dưới 18 tuổi, có thai, nuôi con nhỏ" },
+            { title: "Điều 59 - BLHS 2015", content: "Không thi hành án tử hình với phụ nữ có thai, nuôi con dưới 36 tháng tuổi.", remember: "Hoãn tử hình với phụ nữ có thai, nuôi con nhỏ" },
+            { title: "Điều 62 - BLHS 2015", content: "Tha tù trước thời hạn có điều kiện khi đã chấp hành được 1/3 mức án phạt tù.", remember: "Tha tù trước hạn: chấp hành 1/3 án" },
+            { title: "Điều 63 - BLHS 2015", content: "Giảm mức hình phạt đã tuyên khi phạm nhân có thành tích xuất sắc trong lao động, học tập.", remember: "Giảm án khi có thành tích tốt" },
+            { title: "Điều 65 - BLHS 2015", content: "Xóa án tích là trường hợp người bị kết án được coi như chưa bị kết án.", remember: "Xóa án tích = coi như chưa bị kết án" },
+            { title: "Điều 70 - BLHS 2015", content: "Hình phạt cảnh cáo được áp dụng với người chưa thành niên phạm tội ít nghiêm trọng.", remember: "Chưa thành niên tội nhẹ: có thể cảnh cáo" },
+            { title: "Điều 100 - BLHS 2015", content: "Người 70 tuổi trở lên phạm tội được hưởng chính sách xử lý khoan hồng.", remember: "Người già trên 70 tuổi được khoan hồng" },
+            { title: "Điều 141 - BLHS 2015", content: "Người nào hiếp dâm thì bị phạt tù từ 2-7 năm.", remember: "Hiếp dâm: 2-7 năm tù" },
+            { title: "Điều 142 - BLHS 2015", content: "Người nào hiếp dâm người dưới 16 tuổi thì bị phạt tù từ 7-15 năm.", remember: "Hiếp dâm trẻ em: 7-15 năm tù" },
+            { title: "Điều 145 - BLHS 2015", content: "Người nào giao cấu với người từ đủ 13 tuổi đến dưới 16 tuổi thì bị phạt tù từ 1-5 năm.", remember: "Giao cấu với trẻ 13-16 tuổi: 1-5 năm tù" },
+            { title: "Điều 146 - BLHS 2015", content: "Người nào dâm ô đối với người dưới 16 tuổi thì bị phạt tù từ 6 tháng đến 3 năm.", remember: "Dâm ô trẻ em: 6 tháng - 3 năm tù" },
+            { title: "Điều 150 - BLHS 2015", content: "Người nào mua bán người thì bị phạt tù từ 5-10 năm.", remember: "Mua bán người: 5-10 năm tù" },
+            { title: "Điều 151 - BLHS 2015", content: "Người nào mua bán người dưới 16 tuổi thì bị phạt tù từ 7-12 năm.", remember: "Mua bán trẻ em: 7-12 năm tù" },
+            { title: "Điều 155 - BLHS 2015", content: "Người nào xúc phạm nghiêm trọng nhân phẩm, danh dự người khác thì bị phạt tiền hoặc cải tạo.", remember: "Xúc phạm danh dự có thể bị xử lý hình sự" },
+            { title: "Điều 156 - BLHS 2015", content: "Người nào vu khống người khác thì bị phạt tiền, cải tạo hoặc phạt tù.", remember: "Vu khống có thể bị xử lý hình sự" },
+            { title: "Điều 157 - BLHS 2015", content: "Người nào cố ý truyền HIV cho người khác thì bị phạt tù từ 1-3 năm.", remember: "Truyền HIV cố ý: 1-3 năm tù" },
+            { title: "Điều 174 - BLHS 2015", content: "Người nào chiếm giữ trái phép tài sản của người khác bị phạt cải tạo hoặc tù.", remember: "Chiếm giữ trái phép tài sản bị xử lý" },
+            { title: "Điều 175 - BLHS 2015", content: "Người nào sử dụng trái phép tài sản của người khác bị phạt cải tạo hoặc tù.", remember: "Dùng trái phép tài sản người khác bị xử lý" },
+            { title: "Điều 185 - BLHS 2015", content: "Người nào ngược đãi ông bà, cha mẹ, vợ chồng, con thì bị phạt cảnh cáo, cải tạo hoặc tù.", remember: "Ngược đãi người thân bị xử lý hình sự" },
+            { title: "Điều 186 - BLHS 2015", content: "Người nào từ chối, trốn tránh nghĩa vụ cấp dưỡng thì bị phạt cảnh cáo, cải tạo.", remember: "Trốn cấp dưỡng bị xử lý" },
+            { title: "Điều 187 - BLHS 2015", content: "Người nào tổ chức kết hôn hoặc sống chung trái pháp luật thì bị phạt.", remember: "Tảo hôn, sống chung trái phép bị xử lý" },
+            { title: "Điều 188 - BLHS 2015", content: "Người nào buôn bán hàng giả là thực phẩm thì bị phạt tù từ 2-5 năm.", remember: "Buôn hàng giả thực phẩm: 2-5 năm tù" },
+            { title: "Điều 189 - BLHS 2015", content: "Người nào sản xuất, buôn bán hàng giả là thuốc chữa bệnh, thuốc phòng bệnh thì bị phạt tù.", remember: "Thuốc giả: bị xử lý hình sự nặng" },
+            { title: "Điều 190 - BLHS 2015", content: "Người nào buôn bán hàng cấm thì bị phạt tiền hoặc phạt tù.", remember: "Buôn hàng cấm bị xử lý hình sự" },
+            { title: "Điều 200 - BLHS 2015", content: "Người nào trốn thuế thì bị phạt tiền hoặc phạt tù từ 3 tháng đến 3 năm.", remember: "Trốn thuế: phạt tiền hoặc tù đến 3 năm" },
+            { title: "Điều 206 - BLHS 2015", content: "Người nào cho vay lãi nặng trong giao dịch dân sự thì bị phạt tiền hoặc tù.", remember: "Cho vay nặng lãi bị xử lý hình sự" },
+            { title: "Điều 217 - BLHS 2015", content: "Người nào vi phạm quy định về khai thác khoáng sản gây hậu quả nghiêm trọng thì bị phạt.", remember: "Khai thác khoáng sản trái phép bị xử lý" },
+            { title: "Điều 225 - BLHS 2015", content: "Người nào vi phạm quy định về bảo vệ môi trường gây ô nhiễm nghiêm trọng thì bị phạt tù.", remember: "Gây ô nhiễm môi trường bị phạt tù" },
+            { title: "Điều 226 - BLHS 2015", content: "Người nào xâm phạm quyền sở hữu công nghiệp thì bị phạt tiền hoặc tù.", remember: "Vi phạm sở hữu công nghiệp bị xử lý" },
+            { title: "Điều 234 - BLHS 2015", content: "Người nào vi phạm quy định về bảo vệ động vật hoang dã, quý hiếm thì bị phạt.", remember: "Bảo vệ động vật hoang dã là bắt buộc" },
+            { title: "Điều 243 - BLHS 2015", content: "Người nào vi phạm quy định về phòng cháy, chữa cháy gây hậu quả nghiêm trọng thì bị phạt.", remember: "Vi phạm PCCC có thể bị xử lý hình sự" },
+            { title: "Điều 244 - BLHS 2015", content: "Người nào vi phạm quy định về an toàn lao động gây hậu quả nghiêm trọng thì bị phạt.", remember: "Vi phạm ATLĐ gây hậu quả nặng bị xử lý" },
+            { title: "Điều 261 - BLHS 2015", content: "Người nào điều khiển phương tiện giao thông đường bộ vi phạm gây tai nạn thì bị phạt tù.", remember: "Gây tai nạn giao thông có thể bị tù" },
+            { title: "Điều 265 - BLHS 2015", content: "Người nào điều khiển phương tiện giao thông đường thủy vi phạm thì bị phạt.", remember: "Vi phạm GT đường thủy cũng bị xử lý" },
+            { title: "Điều 272 - BLHS 2015", content: "Người nào vi phạm quy định về an toàn thực phẩm thì bị phạt tiền hoặc tù.", remember: "Vi phạm ATTP bị xử lý hình sự" },
+            { title: "Điều 285 - BLHS 2015", content: "Người nào sản xuất, phát tán chương trình tin học gây hại thì bị phạt tù.", remember: "Phát tán virus máy tính bị phạt tù" },
+            { title: "Điều 286 - BLHS 2015", content: "Người nào truy cập bất hợp pháp mạng máy tính, viễn thông thì bị phạt.", remember: "Hack máy tính bị xử lý hình sự" },
+            { title: "Điều 288 - BLHS 2015", content: "Người nào đưa lên mạng thông tin sai sự thật gây hậu quả nghiêm trọng thì bị phạt.", remember: "Tin giả trên mạng bị xử lý hình sự" },
+            { title: "Điều 289 - BLHS 2015", content: "Người nào xâm phạm bí mật hoặc an toàn thư tín, điện thoại thì bị phạt.", remember: "Xâm phạm bí mật thư tín bị xử lý" },
+            { title: "Điều 290 - BLHS 2015", content: "Người nào sử dụng mạng máy tính để chiếm đoạt tài sản thì bị phạt tù.", remember: "Lừa đảo qua mạng bị phạt tù" },
+            { title: "Điều 292 - BLHS 2015", content: "Người nào sử dụng thông tin mạng xâm phạm quyền công dân thì bị phạt.", remember: "Xâm phạm quyền công dân qua mạng bị xử lý" },
+            { title: "Điều 303 - BLHS 2015", content: "Người nào chống người thi hành công vụ thì bị phạt cải tạo hoặc tù.", remember: "Chống người thi hành công vụ bị xử lý" },
+            { title: "Điều 304 - BLHS 2015", content: "Người nào chế tạo, tàng trữ, vận chuyển, sử dụng vũ khí quân dụng trái phép thì bị phạt tù.", remember: "Tàng trữ vũ khí trái phép bị phạt tù" },
+            { title: "Điều 305 - BLHS 2015", content: "Người nào chế tạo, tàng trữ vũ khí thô sơ, công cụ hỗ trợ trái phép thì bị phạt.", remember: "Vũ khí thô sơ trái phép cũng bị xử lý" },
+            { title: "Điều 306 - BLHS 2015", content: "Người nào chế tạo, tàng trữ chất cháy, chất độc trái phép thì bị phạt.", remember: "Tàng trữ chất độc trái phép bị xử lý" },
+            { title: "Điều 308 - BLHS 2015", content: "Người nào gây rối trật tự tại tòa án, nơi làm việc của cơ quan nhà nước thì bị phạt.", remember: "Gây rối tại cơ quan nhà nước bị xử lý" },
+            { title: "Điều 309 - BLHS 2015", content: "Người nào vi phạm các quy định về bảo vệ thì bị phạt.", remember: "Vi phạm quy định bảo vệ bị xử lý" },
+            { title: "Điều 315 - BLHS 2015", content: "Người nào hành nghề mê tín dị đoan gây hậu quả nghiêm trọng thì bị phạt.", remember: "Mê tín gây hậu quả nặng bị xử lý hình sự" },
+            { title: "Điều 316 - BLHS 2015", content: "Người nào xâm phạm thi thể, mồ mả thì bị phạt cải tạo hoặc tù.", remember: "Xâm phạm mồ mả bị xử lý hình sự" },
+            { title: "Điều 319 - BLHS 2015", content: "Người nào xâm phạm chỗ ở của công dân thì bị phạt cải tạo hoặc tù.", remember: "Xâm phạm chỗ ở bị xử lý hình sự" },
+            { title: "Điều 323 - BLHS 2015", content: "Người nào đặt cược dưới bất kỳ hình thức nào để đánh bạc thì bị xử lý.", remember: "Cá cược đánh bạc bị xử lý" },
+            { title: "Điều 324 - BLHS 2015", content: "Người nào rửa tiền thì bị phạt tù từ 1-5 năm.", remember: "Rửa tiền: 1-5 năm tù" },
+            { title: "Điều 325 - BLHS 2015", content: "Người nào bao che cho người phạm tội thì bị xử lý hình sự.", remember: "Bao che tội phạm cũng bị xử lý" },
+            { title: "Điều 329 - BLHS 2015", content: "Người nào mua dâm người dưới 18 tuổi thì bị phạt tù từ 1-5 năm.", remember: "Mua dâm trẻ vị thành niên: 1-5 năm tù" },
+            { title: "Điều 330 - BLHS 2015", content: "Người nào truyền bá văn hóa phẩm đồi trụy thì bị phạt tiền hoặc tù.", remember: "Truyền bá văn hóa đồi trụy bị xử lý" },
+            { title: "Điều 331 - BLHS 2015", content: "Người nào lợi dụng quyền tự do dân chủ xâm phạm quyền lợi nhà nước thì bị phạt.", remember: "Lợi dụng tự do dân chủ bị xử lý" },
+            { title: "Điều 332 - BLHS 2015", content: "Người nào đăng ký hộ tịch trái pháp luật thì bị phạt.", remember: "Đăng ký hộ tịch trái phép bị xử lý" },
+            { title: "Điều 333 - BLHS 2015", content: "Người nào làm giả tài liệu của cơ quan, tổ chức thì bị phạt.", remember: "Làm giả giấy tờ bị xử lý hình sự" },
+            { title: "Điều 334 - BLHS 2015", content: "Người nào vi phạm quy định về quản lý dấu thì bị phạt.", remember: "Vi phạm quản lý con dấu bị xử lý" },
+            { title: "Điều 337 - BLHS 2015", content: "Người nào trốn khỏi nơi giam giữ hoặc trại giam thì bị phạt tù.", remember: "Trốn khỏi nơi giam bị xử lý thêm" },
+            { title: "Điều 341 - BLHS 2015", content: "Người nào làm giả con dấu, tài liệu cơ quan nhà nước thì bị phạt.", remember: "Làm giả con dấu bị xử lý nặng" },
+            { title: "Điều 353 - BLHS 2015", content: "Người nào tham ô tài sản thì bị phạt tù từ 2-7 năm.", remember: "Tham ô: 2-7 năm tù" },
+            { title: "Điều 354 - BLHS 2015", content: "Người nào nhận hối lộ thì bị phạt tù từ 2-7 năm.", remember: "Nhận hối lộ: 2-7 năm tù" },
+            { title: "Điều 355 - BLHS 2015", content: "Người nào lạm dụng chức vụ quyền hạn chiếm đoạt tài sản thì bị phạt.", remember: "Lạm dụng chức vụ chiếm đoạt bị xử lý" },
+            { title: "Điều 356 - BLHS 2015", content: "Người nào lợi dụng chức vụ để vụ lợi thì bị phạt cải tạo hoặc tù.", remember: "Lợi dụng chức vụ vụ lợi bị xử lý" },
+            { title: "Điều 357 - BLHS 2015", content: "Người nào lạm quyền trong khi thi hành công vụ thì bị phạt.", remember: "Lạm quyền thi hành công vụ bị xử lý" },
+            { title: "Điều 358 - BLHS 2015", content: "Người nào lợi dụng chức vụ quyền hạn gây ảnh hưởng đối với người khác thì bị phạt.", remember: "Lợi dụng quyền hạn gây ảnh hưởng bị xử lý" },
+            { title: "Điều 359 - BLHS 2015", content: "Người nào giả mạo trong công tác để vụ lợi thì bị phạt tù.", remember: "Giả mạo công tác vụ lợi bị phạt tù" },
+            { title: "Điều 360 - BLHS 2015", content: "Người nào thiếu trách nhiệm gây hậu quả nghiêm trọng thì bị phạt.", remember: "Thiếu trách nhiệm gây hậu quả nặng bị xử lý" },
+            { title: "Điều 361 - BLHS 2015", content: "Người nào đưa hối lộ thì bị phạt tiền hoặc phạt tù.", remember: "Đưa hối lộ cũng bị xử lý hình sự" },
+            { title: "Điều 362 - BLHS 2015", content: "Người nào môi giới hối lộ thì bị phạt tiền hoặc tù.", remember: "Môi giới hối lộ bị xử lý" },
+            { title: "Điều 363 - BLHS 2015", content: "Người nào lợi dụng ảnh hưởng đối với người có chức vụ để trục lợi thì bị phạt.", remember: "Lợi dụng ảnh hưởng trục lợi bị xử lý" },
+            { title: "Điều 364 - BLHS 2015", content: "Người nào lợi dụng chức vụ để môi giới hối lộ thì bị phạt.", remember: "Môi giới hối lộ qua chức vụ bị xử lý nặng" },
+            { title: "Điều 365 - BLHS 2015", content: "Người nào có chức vụ để che giấu tội phạm thì bị phạt.", remember: "Dùng chức vụ che giấu tội phạm bị xử lý" },
+            { title: "Điều 366 - BLHS 2015", content: "Người nào không truy cứu trách nhiệm hình sự người có tội thì bị phạt.", remember: "Không truy cứu người có tội bị xử lý" },
+            { title: "Điều 367 - BLHS 2015", content: "Người nào ra quyết định trái pháp luật thì bị phạt.", remember: "Ra quyết định trái luật bị xử lý" },
+            { title: "Điều 368 - BLHS 2015", content: "Người nào ép buộc người khác khai báo thì bị phạt.", remember: "Ép buộc khai báo bị xử lý" },
+            { title: "Điều 369 - BLHS 2015", content: "Người nào dùng nhục hình thì bị phạt tù từ 6 tháng đến 3 năm.", remember: "Dùng nhục hình: 6 tháng - 3 năm tù" },
+            { title: "Điều 370 - BLHS 2015", content: "Người nào bức cung thì bị phạt cải tạo hoặc tù.", remember: "Bức cung bị xử lý hình sự" },
+            { title: "Điều 371 - BLHS 2015", content: "Người nào làm sai lệch hồ sơ vụ án thì bị phạt.", remember: "Làm sai lệch hồ sơ vụ án bị xử lý" },
+            { title: "Điều 373 - BLHS 2015", content: "Người nào vi phạm về giam giữ thì bị phạt.", remember: "Vi phạm quy định giam giữ bị xử lý" },
+            { title: "Điều 376 - BLHS 2015", content: "Người nào không chấp hành án thì bị phạt tiền hoặc phạt tù.", remember: "Không chấp hành án bị xử lý tiếp" },
+            { title: "Điều 377 - BLHS 2015", content: "Người nào cản trở việc thi hành án thì bị phạt.", remember: "Cản trở thi hành án bị xử lý" },
+            { title: "Điều 378 - BLHS 2015", content: "Người nào không thi hành công vụ thì bị phạt.", remember: "Không thi hành công vụ bị xử lý" },
+            { title: "Điều 381 - BLHS 2015", content: "Người nào cản trở thi hành án hình sự thì bị phạt.", remember: "Cản trở thi hành án hình sự bị xử lý" },
+            { title: "Điều 386 - BLHS 2015", content: "Người nào cố ý phá hoại vũ khí, trang bị kỹ thuật quân sự thì bị phạt tù.", remember: "Phá hoại trang bị quân sự bị phạt tù" },
+            { title: "Điều 387 - BLHS 2015", content: "Người nào vô ý làm mất hoặc hư hỏng vũ khí, trang bị kỹ thuật quân sự thì bị phạt.", remember: "Làm hỏng trang bị quân sự bị xử lý" },
+            { title: "Điều 388 - BLHS 2015", content: "Người nào chiếm đoạt vũ khí quân dụng thì bị phạt tù từ 1-5 năm.", remember: "Chiếm đoạt vũ khí quân dụng: 1-5 năm tù" },
+            { title: "Điều 392 - BLHS 2015", content: "Người nào đào ngũ thì bị phạt cải tạo hoặc tù từ 6 tháng đến 5 năm.", remember: "Đào ngũ: 6 tháng - 5 năm tù" },
+            { title: "Điều 393 - BLHS 2015", content: "Người nào trốn tránh nghĩa vụ quân sự thì bị phạt cải tạo hoặc tù.", remember: "Trốn nghĩa vụ quân sự bị xử lý" },
+            { title: "Điều 394 - BLHS 2015", content: "Người nào không chấp hành mệnh lệnh thì bị phạt cải tạo hoặc tù.", remember: "Không chấp hành mệnh lệnh quân sự bị xử lý" },
+            { title: "Điều 395 - BLHS 2015", content: "Người nào chống mệnh lệnh thì bị phạt tù từ 2-7 năm.", remember: "Chống mệnh lệnh: 2-7 năm tù" },
+            { title: "Điều 396 - BLHS 2015", content: "Người nào làm nhục hoặc dùng nhục hình đối với cấp dưới thì bị phạt.", remember: "Làm nhục cấp dưới bị xử lý" },
+            { title: "Điều 397 - BLHS 2015", content: "Người nào vi phạm quy định về trực chiến, trực ban thì bị phạt.", remember: "Vi phạm trực chiến, trực ban bị xử lý" },
+            { title: "Điều 398 - BLHS 2015", content: "Người nào vi phạm quy định về tuần tra, canh gác thì bị phạt.", remember: "Vi phạm tuần tra, canh gác bị xử lý" },
+            { title: "Điều 399 - BLHS 2015", content: "Người nào vi phạm quy định về bảo vệ thì bị phạt.", remember: "Vi phạm quy định bảo vệ bị xử lý" },
+            { title: "Điều 400 - BLHS 2015", content: "Người nào vi phạm bí mật quân sự thì bị phạt tù.", remember: "Vi phạm bí mật quân sự bị phạt tù" },
+            { title: "Điều 401 - BLHS 2015", content: "Người nào làm mất bí mật quân sự thì bị phạt.", remember: "Làm mất bí mật quân sự bị xử lý" },
+            { title: "Điều 402 - BLHS 2015", content: "Người nào gây hỏng tàu, máy bay, xe quân sự thì bị phạt.", remember: "Gây hỏng phương tiện quân sự bị xử lý" },
+            { title: "Điều 403 - BLHS 2015", content: "Người nào điều khiển phương tiện quân sự vi phạm quy định thì bị phạt.", remember: "Vi phạm lái xe quân sự bị xử lý" },
+            { title: "Điều 405 - BLHS 2015", content: "Người nào vi phạm quy định về sử dụng vũ khí thì bị phạt.", remember: "Vi phạm quy định sử dụng vũ khí bị xử lý" },
+            { title: "Điều 409 - BLHS 2015", content: "Người nào lợi dụng chức vụ quân sự để phạm tội thì bị tăng nặng hình phạt.", remember: "Lợi dụng chức vụ quân sự phạm tội bị xử lý nặng" },
+            { title: "Điều 19 - Luật An ninh mạng", content: "Nghiêm cấm sử dụng không gian mạng để xâm phạm an ninh quốc gia, trật tự, an toàn xã hội.", remember: "Cấm xâm phạm an ninh quốc gia trên mạng" },
+            { title: "Điều 16 - Luật An ninh mạng", content: "Nghiêm cấm thông tin sai sự thật gây hoang mang trong nhân dân.", remember: "Cấm tung tin giả gây hoang mang" },
+            { title: "Điều 17 - Luật An ninh mạng", content: "Nghiêm cấm hoạt động mại dâm, tệ nạn xã hội, mua bán người trên không gian mạng.", remember: "Cấm mại dâm, mua bán người trên mạng" },
+            { title: "Điều 101 - NĐ 15/2020", content: "Phạt tiền từ 10-20 triệu đồng với hành vi đưa thông tin sai sự thật trên mạng.", remember: "Tin giả trên mạng: phạt 10-20 triệu" },
+            { title: "Điều 102 - NĐ 15/2020", content: "Phạt tiền từ 20-30 triệu đồng với hành vi xúc phạm danh dự người khác trên mạng.", remember: "Xúc phạm người khác trên mạng: 20-30 triệu" },
+            { title: "Điều 5 - Luật Tố cáo", content: "Công dân có quyền tố cáo hành vi vi phạm pháp luật của bất kỳ cơ quan, tổ chức, cá nhân nào.", remember: "Quyền tố cáo là quyền của công dân" },
+            { title: "Điều 8 - Luật Tố cáo", content: "Nghiêm cấm trả thù người tố cáo, cản trở việc tố cáo.", remember: "Cấm trả thù người tố cáo" },
+            { title: "Điều 4 - Luật Khiếu nại", content: "Cơ quan, tổ chức, cá nhân có thẩm quyền có trách nhiệm giải quyết khiếu nại.", remember: "Khiếu nại phải được giải quyết" },
+            { title: "Điều 10 - Luật Khiếu nại", content: "Người khiếu nại có quyền tự mình khiếu nại hoặc ủy quyền cho người khác.", remember: "Có thể ủy quyền khiếu nại" },
+            { title: "Điều 51 - Luật XLVPHC", content: "Thời hiệu xử phạt vi phạm hành chính là 01 năm kể từ ngày vi phạm.", remember: "Thời hiệu xử phạt hành chính: 1 năm" },
+            { title: "Điều 65 - Luật XLVPHC", content: "Mức phạt tiền tối đa trong lĩnh vực giao thông đường bộ là 75 triệu đồng với cá nhân.", remember: "Phạt giao thông tối đa 75 triệu" },
+            { title: "Điều 73 - Luật XLVPHC", content: "Tước quyền sử dụng giấy phép, chứng chỉ hành nghề là hình thức xử phạt bổ sung.", remember: "Tước GPLX là hình phạt bổ sung" },
+            { title: "Điều 55 - Hiến pháp 2013", content: "Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất.", remember: "Quốc hội là cơ quan quyền lực cao nhất" },
+            { title: "Điều 94 - Hiến pháp 2013", content: "Chính phủ là cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp.", remember: "Chính phủ thực hiện quyền hành pháp" },
+            { title: "Điều 102 - Hiến pháp 2013", content: "Tòa án nhân dân là cơ quan xét xử, thực hiện quyền tư pháp.", remember: "Tòa án thực hiện quyền tư pháp" },
+            { title: "Điều 107 - Hiến pháp 2013", content: "Viện kiểm sát nhân dân thực hành quyền công tố, kiểm sát hoạt động tư pháp.", remember: "Viện kiểm sát thực hành quyền công tố" },
+            { title: "Điều 31 - Hiến pháp 2013", content: "Người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo trình tự luật định.", remember: "Nguyên tắc suy đoán vô tội" },
+            { title: "Điều 32 - Hiến pháp 2013", content: "Không ai bị bắt nếu không có quyết định của Tòa án, trừ trường hợp phạm tội quả tang.", remember: "Bắt người phải có lệnh của Tòa" },
+            { title: "Điều 10 - BLTTHS 2015", content: "Không ai bị coi là có tội và phải chịu hình phạt khi chưa có bản án kết tội của Tòa án.", remember: "Có tội phải có bản án của Tòa" },
+            { title: "Điều 11 - BLTTHS 2015", content: "Bị can, bị cáo có quyền tự bào chữa hoặc nhờ người bào chữa.", remember: "Quyền được bào chữa" },
+            { title: "Điều 12 - BLTTHS 2015", content: "Nghiêm cấm tra tấn, bức cung, dùng nhục hình.", remember: "Cấm tra tấn, bức cung" },
+            { title: "Điều 74 - BLTTHS 2015", content: "Người bị bắt có quyền được thông báo lý do bắt, được có người bào chữa.", remember: "Người bị bắt có quyền biết lý do" },
+            { title: "Điều 117 - BLTTHS 2015", content: "Bắt người bị giữ trong trường hợp khẩn cấp phải có phê chuẩn của Viện kiểm sát trong 12 giờ.", remember: "Bắt khẩn cấp: VKS phê chuẩn trong 12 giờ" },
+            { title: "Điều 119 - BLTTHS 2015", content: "Bắt người phạm tội quả tang hoặc đang bị truy nã thì bất kỳ ai cũng có quyền.", remember: "Ai cũng có quyền bắt người phạm tội quả tang" },
+            { title: "Điều 3 - BLDS 2015", content: "Mọi cá nhân đều có năng lực pháp luật dân sự như nhau.", remember: "Bình đẳng về năng lực pháp luật dân sự" },
+            { title: "Điều 16 - BLDS 2015", content: "Người từ đủ 18 tuổi trở lên là người thành niên.", remember: "Đủ 18 tuổi là người thành niên" },
+            { title: "Điều 21 - BLDS 2015", content: "Người từ đủ 6 tuổi đến chưa đủ 15 tuổi khi xác lập giao dịch phải được người đại diện đồng ý.", remember: "6-15 tuổi: cần người đại diện đồng ý" },
+            { title: "Điều 22 - BLDS 2015", content: "Người từ đủ 15 tuổi đến chưa đủ 18 tuổi tự mình xác lập giao dịch, trừ bất động sản.", remember: "15-18 tuổi: được giao dịch trừ bất động sản" },
+            { title: "Điều 117 - BLDS 2015", content: "Giao dịch dân sự có hiệu lực khi chủ thể có năng lực, tự nguyện, mục đích hợp pháp.", remember: "Giao dịch cần: năng lực, tự nguyện, hợp pháp" },
+            { title: "Điều 131 - BLDS 2015", content: "Giao dịch dân sự vô hiệu không làm phát sinh quyền, nghĩa vụ dân sự.", remember: "Giao dịch vô hiệu không có hiệu lực" },
+            { title: "Điều 158 - BLDS 2015", content: "Quyền sở hữu bao gồm quyền chiếm hữu, sử dụng và định đoạt tài sản.", remember: "Sở hữu = chiếm hữu + sử dụng + định đoạt" },
+            { title: "Điều 222 - BLDS 2015", content: "Sở hữu chung là sở hữu của nhiều chủ sở hữu đối với tài sản.", remember: "Sở hữu chung: nhiều người cùng sở hữu" },
+            { title: "Điều 274 - BLDS 2015", content: "Nghĩa vụ là việc mà theo đó bên có nghĩa vụ phải làm hoặc không được làm vì lợi ích của bên khác.", remember: "Nghĩa vụ là việc phải làm hoặc không được làm" },
+            { title: "Điều 385 - BLDS 2015", content: "Hợp đồng là sự thỏa thuận giữa các bên về việc xác lập, thay đổi, chấm dứt quyền, nghĩa vụ.", remember: "Hợp đồng = thỏa thuận xác lập quyền, nghĩa vụ" },
+            { title: "Điều 401 - BLDS 2015", content: "Hợp đồng được giao kết hợp pháp có hiệu lực từ thời điểm giao kết.", remember: "Hợp đồng hợp pháp có hiệu lực ngay" },
+            { title: "Điều 463 - BLDS 2015", content: "Hợp đồng vay là sự thỏa thuận mà bên cho vay giao tài sản cho bên vay.", remember: "Hợp đồng vay: giao tài sản để vay" },
+            { title: "Điều 584 - BLDS 2015", content: "Người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự phải bồi thường.", remember: "Gây thiệt hại phải bồi thường" },
+            { title: "Điều 609 - BLDS 2015", content: "Di sản bao gồm tài sản riêng của người chết và phần tài sản trong khối tài sản chung.", remember: "Di sản = tài sản riêng + phần trong tài sản chung" },
+            { title: "Điều 612 - BLDS 2015", content: "Người thừa kế là cá nhân còn sống vào thời điểm mở thừa kế hoặc tổ chức tồn tại.", remember: "Người thừa kế phải còn sống/tồn tại" },
+            { title: "Điều 624 - BLDS 2015", content: "Di chúc là sự thể hiện ý chí của cá nhân nhằm chuyển tài sản cho người khác sau khi chết.", remember: "Di chúc = ý chí phân chia tài sản sau khi chết" },
+            { title: "Điều 644 - BLDS 2015", content: "Những người thừa kế không phụ thuộc vào nội dung di chúc vẫn được hưởng phần di sản.", remember: "Một số người được thừa kế không phụ thuộc di chúc" },
+            { title: "Điều 649 - BLDS 2015", content: "Thừa kế theo pháp luật là thừa kế theo hàng thừa kế và điều kiện do pháp luật quy định.", remember: "Thừa kế theo pháp luật: theo hàng thừa kế" },
+            { title: "Điều 651 - BLDS 2015", content: "Hàng thừa kế thứ nhất: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi.", remember: "Hàng 1: vợ/chồng, cha mẹ, con" },
+            { title: "Điều 652 - BLDS 2015", content: "Hàng thừa kế thứ hai: ông bà, anh chị em ruột, cháu ruột gọi người chết là ông bà.", remember: "Hàng 2: ông bà, anh chị em, cháu" },
+            { title: "Điều 654 - BLDS 2015", content: "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau.", remember: "Cùng hàng thừa kế: hưởng bằng nhau" },
+            { title: "Điều 623 - BLDS 2015", content: "Thời hiệu để yêu cầu chia di sản là 30 năm với bất động sản, 10 năm với động sản.", remember: "Thời hiệu chia di sản: 30 năm BĐS, 10 năm động sản" },
+            { title: "Điều 688 - BLDS 2015", content: "Quyền sử dụng đất được để thừa kế theo di chúc hoặc theo pháp luật.", remember: "Quyền sử dụng đất được để thừa kế" },
+            { title: "Điều 5 - Luật Đất đai 2013", content: "Đất đai thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu.", remember: "Đất đai thuộc sở hữu toàn dân" },
+            { title: "Điều 125 - Luật Đất đai 2013", content: "Thời hạn giao đất nông nghiệp để trồng cây hàng năm, nuôi trồng thủy sản là 50 năm.", remember: "Đất nông nghiệp: giao 50 năm" },
+            { title: "Điều 166 - Luật Đất đai 2013", content: "Người sử dụng đất có quyền chuyển đổi, chuyển nhượng, cho thuê, thừa kế, thế chấp.", remember: "Quyền người sử dụng đất: chuyển nhượng, thế chấp..." },
+            { title: "Điều 188 - Luật Đất đai 2013", content: "Điều kiện để được cấp Giấy chứng nhận quyền sử dụng đất.", remember: "Được cấp sổ đỏ khi đủ điều kiện" },
+            { title: "Điều 4 - Luật Kinh doanh BĐS", content: "Các loại bất động sản được phép kinh doanh.", remember: "Kinh doanh BĐS phải theo quy định" },
+            { title: "Điều 3 - Luật Căn cước công dân", content: "Công dân Việt Nam từ đủ 14 tuổi được cấp thẻ Căn cước công dân.", remember: "14 tuổi được cấp CCCD" },
+            { title: "Điều 21 - Luật CCCD", content: "Thẻ Căn cước công dân có giá trị sử dụng thay thế hộ chiếu trong nước.", remember: "CCCD thay thế hộ chiếu trong nước" },
+            { title: "Điều 23 - Luật CCCD", content: "Công dân phải làm thủ tục đổi thẻ khi thay đổi thông tin trên thẻ.", remember: "Đổi CCCD khi thay đổi thông tin" },
+            { title: "Điều 6 - Luật Cư trú", content: "Công dân có quyền tự do cư trú trong lãnh thổ Việt Nam.", remember: "Tự do cư trú trong nước" },
+            { title: "Điều 20 - Luật Cư trú", content: "Điều kiện đăng ký thường trú tại thành phố trực thuộc Trung ương.", remember: "Đăng ký thường trú có điều kiện" },
+            { title: "Điều 27 - Luật Cư trú", content: "Thời hạn đăng ký tạm trú là 15 ngày kể từ ngày đến.", remember: "Đăng ký tạm trú trong 15 ngày" },
+            { title: "Điều 5 - Luật Bầu cử", content: "Mỗi cử tri có quyền bỏ một phiếu bầu cử đại biểu Quốc hội, một phiếu bầu cử đại biểu HĐND.", remember: "Mỗi người một phiếu bầu" },
+            { title: "Điều 27 - Luật Bầu cử", content: "Ứng cử viên đại biểu Quốc hội phải từ đủ 21 tuổi trở lên.", remember: "Ứng cử ĐBQH: đủ 21 tuổi" },
+            { title: "Điều 69 - Luật Bầu cử", content: "Cử tri phải tự mình đi bầu, không được nhờ người khác bầu thay.", remember: "Phải tự mình đi bầu cử" },
+            { title: "Điều 4 - Luật PCTN", content: "Các hành vi tham nhũng: tham ô, nhận hối lộ, lạm dụng chức vụ...", remember: "Tham nhũng gồm nhiều hành vi" },
+            { title: "Điều 9 - Luật PCTN", content: "Cán bộ, công chức phải kê khai tài sản, thu nhập.", remember: "Cán bộ phải kê khai tài sản" },
+            { title: "Điều 36 - Luật PCTN", content: "Nghiêm cấm lợi dụng việc phòng, chống tham nhũng để vu khống, xuyên tạc.", remember: "Cấm lợi dụng PCTN để vu khống" },
+            { title: "Điều 3 - Luật Quốc tịch", content: "Quốc tịch Việt Nam được xác lập do sinh ra, được nhập, được trở lại, hoặc theo điều ước.", remember: "Quốc tịch VN xác lập theo nhiều cách" },
+            { title: "Điều 13 - Luật Quốc tịch", content: "Trẻ em sinh ra có cha mẹ đều là công dân VN thì có quốc tịch VN.", remember: "Cha mẹ là công dân VN: con có quốc tịch VN" },
+            { title: "Điều 19 - Luật Quốc tịch", content: "Điều kiện được nhập quốc tịch Việt Nam.", remember: "Nhập quốc tịch VN có điều kiện" },
+            { title: "Điều 26 - Luật Quốc tịch", content: "Công dân Việt Nam có thể được thôi quốc tịch khi có đơn xin.", remember: "Có thể xin thôi quốc tịch VN" }
+        ];
+
+        // Study topics data
+        const studyTopics = {
+            military: {
+                title: "🎖️ Pháp luật quân sự",
+                color: "red",
+                items: [
+                    {
+                        title: "Luật Nghĩa vụ quân sự 2015",
+                        content: [
+                            "Nghĩa vụ quân sự là nghĩa vụ vẻ vang của công dân phục vụ trong QĐND Việt Nam",
+                            "Công dân nam từ đủ 18 đến hết 25 tuổi được gọi nhập ngũ",
+                            "Thời hạn phục vụ tại ngũ: 24 tháng",
+                            "Độ tuổi đăng ký NVQS: nam từ đủ 17 tuổi"
+                        ],
+                        remember: "Tuổi nhập ngũ 18-25, phục vụ 24 tháng"
+                    },
+                    {
+                        title: "Luật Sĩ quan QĐND Việt Nam",
+                        content: [
+                            "Sĩ quan là cán bộ của Đảng và Nhà nước, hoạt động trong lĩnh vực quân sự",
+                            "Cấp bậc sĩ quan: Thiếu úy đến Đại tướng",
+                            "Sĩ quan có nghĩa vụ tuyệt đối trung thành với Tổ quốc, Đảng, Nhà nước",
+                            "Được hưởng chế độ, chính sách ưu đãi theo quy định"
+                        ],
+                        remember: "Sĩ quan - cán bộ Đảng và Nhà nước trong quân sự"
+                    },
+                    {
+                        title: "Quyền và nghĩa vụ quân nhân",
+                        content: [
+                            "Được đảm bảo đời sống vật chất và tinh thần",
+                            "Có nghĩa vụ bảo vệ Tổ quốc, giữ gìn bí mật quân sự",
+                            "Chấp hành nghiêm pháp luật, kỷ luật quân đội",
+                            "Không ngừng học tập, rèn luyện nâng cao trình độ"
+                        ],
+                        remember: "Quyền lợi đi đôi với nghĩa vụ"
+                    }
+                ]
+            },
+            discipline: {
+                title: "📋 Kỷ luật – Điều lệnh",
+                color: "blue",
+                items: [
+                    {
+                        title: "Điều lệnh quản lý bộ đội",
+                        content: [
+                            "Quân nhân phải tuyệt đối trung thành với Tổ quốc, Đảng, Nhân dân",
+                            "Chấp hành nghiêm pháp luật Nhà nước, kỷ luật quân đội",
+                            "Cấp dưới phục tùng cấp trên",
+                            "Đoàn kết, giúp đỡ đồng đội, tôn trọng nhân dân"
+                        ],
+                        remember: "Trung thành - Kỷ luật - Đoàn kết"
+                    },
+                    {
+                        title: "Nội quy doanh trại",
+                        content: [
+                            "Giữ gìn vệ sinh, trật tự trong đơn vị",
+                            "Thực hiện đúng chế độ ngày, tuần",
+                            "Bảo quản tốt vũ khí, trang bị",
+                            "Không được tự ý rời đơn vị khi chưa có phép"
+                        ],
+                        remember: "Nề nếp - Kỷ cương - Trách nhiệm"
+                    },
+                    {
+                        title: "Kỷ luật quân đội",
+                        content: [
+                            "Kỷ luật quân đội là kỷ luật tự giác",
+                            "Vi phạm kỷ luật bị xử lý theo quy định",
+                            "Các hình thức kỷ luật: khiển trách, cảnh cáo, giáng chức, tước quân hàm",
+                            "Nghiêm cấm đào ngũ, chống mệnh lệnh"
+                        ],
+                        remember: "Kỷ luật tự giác, vi phạm bị xử lý"
+                    }
+                ]
+            },
+            traffic: {
+                title: "🚗 An toàn giao thông",
+                color: "green",
+                items: [
+                    {
+                        title: "Quy tắc giao thông đường bộ",
+                        content: [
+                            "Đi bên phải theo chiều đi của mình",
+                            "Đi đúng làn đường, phần đường quy định",
+                            "Chấp hành tín hiệu đèn giao thông và biển báo",
+                            "Nhường đường cho xe ưu tiên"
+                        ],
+                        remember: "Đi đúng phần đường, làn đường"
+                    },
+                    {
+                        title: "Xử phạt vi phạm ATGT (NĐ 100/2019)",
+                        content: [
+                            "Nồng độ cồn: xe máy phạt 2-8 triệu đồng tùy mức",
+                            "Nồng độ cồn: ô tô phạt 6-40 triệu đồng tùy mức",
+                            "Không đội mũ bảo hiểm: phạt 200.000-300.000 đồng",
+                            "Sử dụng điện thoại khi lái xe: phạt 800.000-1.000.000 đồng"
+                        ],
+                        remember: "Đã uống rượu bia không lái xe"
+                    },
+                    {
+                        title: "Độ tuổi và điều kiện lái xe",
+                        content: [
+                            "16 tuổi: được điều khiển xe gắn máy dưới 50cc",
+                            "18 tuổi: được điều khiển xe mô tô, ô tô",
+                            "Phải có giấy phép lái xe phù hợp loại xe",
+                            "Đội mũ bảo hiểm là bắt buộc"
+                        ],
+                        remember: "16 tuổi xe máy, 18 tuổi ô tô"
+                    }
+                ]
+            },
+            social: {
+                title: "🛡️ Phòng chống tệ nạn xã hội",
+                color: "purple",
+                items: [
+                    {
+                        title: "Phòng chống ma túy",
+                        content: [
+                            "Nghiêm cấm sản xuất, tàng trữ, vận chuyển, mua bán ma túy",
+                            "Nghiêm cấm sử dụng, tổ chức sử dụng ma túy",
+                            "Sử dụng ma túy: phạt tù 1-5 năm",
+                            "Mua bán ma túy: phạt tù 2-7 năm đến tử hình"
+                        ],
+                        remember: "Ma túy = tù tội, tuyệt đối tránh xa"
+                    },
+                    {
+                        title: "Phòng chống đánh bạc",
+                        content: [
+                            "Đánh bạc dưới mọi hình thức đều vi phạm pháp luật",
+                            "Đánh bạc: phạt tù 6 tháng - 3 năm",
+                            "Tổ chức đánh bạc: phạt tù 1-5 năm",
+                            "Gá bạc: phạt tù 1-5 năm"
+                        ],
+                        remember: "Cờ bạc = bần cùng, nghèo đói"
+                    },
+                    {
+                        title: "Phòng chống mại dâm",
+                        content: [
+                            "Chứa mại dâm: phạt tù 1-7 năm",
+                            "Môi giới mại dâm: phạt tù 1-5 năm",
+                            "Mua dâm người dưới 18 tuổi: phạt tù 1-5 năm",
+                            "Nghiêm cấm mọi hình thức hoạt động mại dâm"
+                        ],
+                        remember: "Mại dâm = tội phạm, bệnh tật"
+                    }
+                ]
+            },
+            citizen: {
+                title: "👤 Quyền và Nghĩa vụ công dân",
+                color: "yellow",
+                items: [
+                    {
+                        title: "Quyền cơ bản của công dân",
+                        content: [
+                            "Quyền bình đẳng trước pháp luật",
+                            "Quyền bầu cử (18 tuổi), ứng cử (21 tuổi)",
+                            "Quyền tự do ngôn luận, báo chí, hội họp",
+                            "Quyền được bảo vệ tính mạng, sức khỏe, danh dự"
+                        ],
+                        remember: "Mọi công dân bình đẳng trước pháp luật"
+                    },
+                    {
+                        title: "Nghĩa vụ cơ bản của công dân",
+                        content: [
+                            "Trung thành với Tổ quốc",
+                            "Bảo vệ Tổ quốc, thực hiện nghĩa vụ quân sự",
+                            "Tuân theo Hiến pháp và pháp luật",
+                            "Nộp thuế theo quy định"
+                        ],
+                        remember: "Quyền đi đôi với nghĩa vụ"
+                    },
+                    {
+                        title: "Quyền con người theo Hiến pháp 2013",
+                        content: [
+                            "Quyền sống, quyền bất khả xâm phạm về thân thể",
+                            "Quyền được bảo vệ đời sống riêng tư",
+                            "Quyền tự do tín ngưỡng, tôn giáo",
+                            "Quyền khiếu nại, tố cáo"
+                        ],
+                        remember: "Hiến pháp bảo vệ quyền con người"
+                    }
+                ]
+            }
+        };
+
+        // Initialize Element SDK
+        async function initSDK() {
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (newConfig) => {
+                        config = { ...defaultConfig, ...newConfig };
+                        updateUI();
+                    },
+                    mapToCapabilities: (cfg) => ({
+                        recolorables: [
+                            {
+                                get: () => cfg.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    cfg.primary_color = value;
+                                    window.elementSdk.setConfig({ primary_color: value });
+                                }
+                            },
+                            {
+                                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    cfg.secondary_color = value;
+                                    window.elementSdk.setConfig({ secondary_color: value });
+                                }
+                            },
+                            {
+                                get: () => cfg.text_color || defaultConfig.text_color,
+                                set: (value) => {
+                                    cfg.text_color = value;
+                                    window.elementSdk.setConfig({ text_color: value });
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (cfg) => new Map([
+                        ["app_title", cfg.app_title || defaultConfig.app_title],
+                        ["search_placeholder", cfg.search_placeholder || defaultConfig.search_placeholder]
+                    ])
+                });
+            }
+            
+            initApp();
+        }
+
+        function updateUI() {
+            const title = document.getElementById('app-title');
+            const quickSearchInput = document.getElementById('quick-search-input');
+            const searchInput = document.getElementById('search-input');
+            
+            if (title) title.textContent = config.app_title || defaultConfig.app_title;
+            if (quickSearchInput) quickSearchInput.placeholder = config.search_placeholder || defaultConfig.search_placeholder;
+            if (searchInput) searchInput.placeholder = config.search_placeholder || defaultConfig.search_placeholder;
+            
+            // Apply colors
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            
+            document.querySelectorAll('.gradient-bg').forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${adjustColor(primaryColor, 30)} 50%, ${primaryColor} 100%)`;
+            });
+            
+            document.querySelectorAll('.btn-primary').forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${secondaryColor} 0%, ${adjustColor(secondaryColor, -20)} 100%)`;
+            });
+        }
+
+        function adjustColor(color, amount) {
+            const hex = color.replace('#', '');
+            const r = Math.min(255, Math.max(0, parseInt(hex.substring(0, 2), 16) + amount));
+            const g = Math.min(255, Math.max(0, parseInt(hex.substring(2, 4), 16) + amount));
+            const b = Math.min(255, Math.max(0, parseInt(hex.substring(4, 6), 16) + amount));
+            return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+        }
+
+        // Initialize app
+        function initApp() {
+            updateDailyLaw();
+            updateUI();
+        }
+
+        // Update daily law based on day of year
+        function updateDailyLaw() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            const dayOfYear = Math.floor(diff / oneDay);
+            const lawIndex = dayOfYear % dailyLaws.length;
+            
+            const law = dailyLaws[lawIndex];
+            
+            document.getElementById('today-date').textContent = now.toLocaleDateString('vi-VN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.getElementById('daily-law-title').textContent = law.title;
+            document.getElementById('daily-law-content').textContent = law.content;
+            document.getElementById('daily-law-remember').textContent = law.remember;
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+        // Show page
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            if (pageId === 'study') {
+                loadStudyContent();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Load study content
+        function loadStudyContent() {
+            const container = document.getElementById('study-content');
+            container.innerHTML = '';
+            
+            Object.keys(studyTopics).forEach(key => {
+                const topic = studyTopics[key];
+                const card = createTopicCard(key, topic);
+                container.appendChild(card);
+            });
+        }
+
+        // Create topic card
+        function createTopicCard(key, topic) {
+            const div = document.createElement('div');
+            div.className = `bg-white rounded-2xl p-6 shadow-lg cursor-pointer card-hover border-l-4 border-${topic.color}-500`;
+            div.onclick = () => showTopic(key);
+            
+            div.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-2">${topic.title}</h3>
+                <p class="text-gray-600">${topic.items.length} bài học</p>
+                <div class="mt-4 flex items-center text-${topic.color}-600">
+                    <span>Xem chi tiết</span>
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            `;
+            
+            return div;
+        }
+
+        // Show topic detail
+        function showTopic(topicKey) {
+            const topic = studyTopics[topicKey];
+            if (!topic) return;
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            document.getElementById('page-topic').classList.remove('hidden');
+            document.getElementById('topic-title').textContent = topic.title;
+            
+            const container = document.getElementById('topic-content');
+            container.innerHTML = '';
+            
+            topic.items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-6 shadow-lg border-l-4 border-${topic.color}-500 fade-in`;
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">${item.title}</h3>
+                    <ul class="space-y-3 mb-4">
+                        ${item.content.map(c => `
+                            <li class="flex items-start text-gray-700">
+                                <span class="mr-3 text-${topic.color}-500">•</span>
+                                <span>${c}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="bg-${topic.color}-50 rounded-xl p-4 mt-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">💡</span>
+                            <div>
+                                <p class="text-sm font-medium text-${topic.color}-800">Ghi nhớ:</p>
+                                <p class="text-${topic.color}-700 font-semibold">${item.remember}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // Add search suggestion
+            const searchSuggestion = document.createElement('div');
+            searchSuggestion.className = 'bg-blue-50 rounded-2xl p-6 mt-6';
+            searchSuggestion.innerHTML = `
+                <h3 class="text-lg font-bold text-blue-800 mb-3 flex items-center">
+                    <span class="mr-2">🔍</span> Tra cứu thêm
+                </h3>
+                <p class="text-blue-700 mb-4">Tìm hiểu chi tiết hơn về các văn bản pháp luật liên quan:</p>
+                <button onclick="searchTopicDocs('${topicKey}')" class="btn-primary px-6 py-3 text-white font-semibold rounded-xl">
+                    Tra cứu trên Thư viện Pháp luật
+                </button>
+            `;
+            container.appendChild(searchSuggestion);
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Search topic documents
+        function searchTopicDocs(topicKey) {
+            const queries = {
+                military: 'Luật Nghĩa vụ quân sự',
+                discipline: 'Điều lệnh quân đội',
+                traffic: 'Luật Giao thông đường bộ',
+                social: 'Phòng chống ma túy',
+                citizen: 'Hiến pháp quyền công dân'
+            };
+            
+            const query = queries[topicKey] || '';
+            document.getElementById('search-input').value = query;
+            showPage('search');
+            searchDocument();
+        }
+
+        // Quick search
+        function quickSearch() {
+            const query = document.getElementById('quick-search-input').value.trim();
+            if (query) {
+                document.getElementById('search-input').value = query;
+                showPage('search');
+                searchDocument();
+            }
+        }
+
+        // Set search query
+        function setSearchQuery(query) {
+            document.getElementById('search-input').value = query;
+        }
+
+        // Search document
+        function searchDocument() {
+            const query = document.getElementById('search-input').value.trim();
+            if (!query) return;
+            
+            const searchUrl = `https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(query)}`;
+            
+            const resultDiv = document.getElementById('search-result');
+            const contentDiv = document.getElementById('search-result-content');
+            
+            resultDiv.classList.remove('hidden');
+            
+            contentDiv.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-green-50 rounded-xl">
+                        <span class="text-2xl mr-4">✅</span>
+                        <div>
+                            <p class="font-medium text-green-800">Đã tạo liên kết tìm kiếm thành công!</p>
+                            <p class="text-sm text-green-600">Từ khóa: "${query}"</p>
+                        </div>
+                    </div>
+                    
+                    <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" 
+                       class="flex items-center justify-between p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition group">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📚</span>
+                            <div>
+                                <p class="font-bold text-blue-800">Xem kết quả trên Thư viện Pháp luật</p>
+                                <p class="text-sm text-blue-600">thuvienphapluat.vn</p>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-blue-600 group-hover:translate-x-2 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </a>
+                    
+                    <div class="text-sm text-gray-500 p-4 bg-gray-50 rounded-xl">
+                        <p class="flex items-center">
+                            <span class="mr-2">ℹ️</span>
+                            Nhấp vào liên kết để xem toàn bộ văn bản pháp luật gốc trên website thuvienphapluat.vn
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize on load
+        initSDK();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c55b2ab42e69d7d',t:'MTc2OTY1NzkxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
